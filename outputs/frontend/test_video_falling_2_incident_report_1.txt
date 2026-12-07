@@ -1,0 +1,31 @@
+Incident Status:
+Confirmed Fall Alert
+
+Video Reference:
+test_video_falling_2.mp4
+
+Tracked Person:
+Person ID: 1
+
+Approximate Event Timeline:
+The incident occurred from 6.53 to 9.10 seconds into the video.
+
+Evidence Supporting the Alert:
+
+1. Rapid Posture Change:
+The person moved from an upright position to a horizontal position in 0.97 seconds. This is within the allowed transition time of 1.00 seconds, indicating a potential fall.
+
+2. Remaining in a Horizontal Position:
+The person remained in a horizontal position for approximately 2.60 seconds, exceeding the required duration of 2.00 seconds.
+
+3. Little Movement Afterward:
+Following the initial horizontal period, the system detected low movement in 100.0% of the observations in the evaluated 1-second window. This exceeds the required 60.0%, indicating that the person showed very little movement afterward.
+
+AI-Generated Explanation:
+When a person changes their posture from upright to horizontal quickly, it can be a sign that they might be losing balance or falling. This rapid change in posture can be a warning sign that the person may need help or support to prevent a fall.
+
+Brief Incident Summary:
+FallGuard detected a rapid change from an upright to a horizontal position, followed by the person remaining horizontal with very little subsequent movement. All three detection conditions were satisfied, resulting in a Confirmed Fall Alert.
+
+Disclaimer:
+This is an automated detection result based on video analysis. It does not confirm an injury or determine the person's medical condition.

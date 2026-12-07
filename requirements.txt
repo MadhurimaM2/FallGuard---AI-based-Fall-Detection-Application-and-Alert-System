@@ -24,3 +24,9 @@ jupyterlab
 # PyTorch 2.1.0 was used in the Jetson environment.
 # Install the NVIDIA Jetson-compatible PyTorch build separately.
 # Do not replace it with a generic PyPI PyTorch installation.
+
+# Frontend
+streamlit
+
+# SQLite is included in Python's standard library.
+# No separate installation is required.

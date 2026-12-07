@@ -1,0 +1,2 @@
+video_name,track_id,run_id,horizontal_start_sec,horizontal_end_sec,horizontal_duration_sec,transition_duration_sec,potential_fall,persistence_met,max_rolling_low_movement,low_movement_met,confirmed_fall
+test_video_lying.mp4,1,0,0.0,4.8676056338028175,4.901408450704226,,False,True,1.0,True,False

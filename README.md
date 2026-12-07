@@ -38,7 +38,8 @@ Additionally, FallGuard integrates **Ollama with Llama 3.2 1B** to generate plai
 - **Data Analysis and Logging:** Pandas, CSV
 - **AI-Based Incident Explanation:** Ollama, Llama 3.2 1B
 - **Development Environment:** JupyterLab, Conda, Docker
-- **Frontend (Planned):** Streamlit
+- **Frontend:** Streamlit
+- **Local Analysis History:** SQLite
 
 ### Environment and Container
 
@@ -269,34 +270,51 @@ The generated report includes:
 
 The AI-generated explanation is restricted to a short, non-technical description of the observed evidence. Basic safeguards are implemented to reject unsuitable AI responses. If Ollama is unavailable or produces an unsuitable explanation, a predefined fallback explanation is used. The final report is assembled using Python and includes the verified numerical measurements and detection thresholds.
 
-## Current Project Status
+## Frontend Implementation
 
-### Completed
+The FallGuard frontend is implemented using **Streamlit** and is integrated with the existing modular backend under `src/backend/`. The frontend provides a browser-based interface for uploading recorded videos, running fall detection, viewing evaluation results, and accessing incident reports.
 
-- [x] Initial backend development in Jupyter Notebook.
-- [x] YOLO11n-Pose model integration.
-- [x] Human pose estimation using 17 body keypoints.
-- [x] Person tracking using ByteTrack.
-- [x] Posture feature engineering.
-- [x] Movement feature engineering.
-- [x] Rolling median feature smoothing.
-- [x] Evaluation across multiple video samples.
-- [x] Consolidated fall evaluation and summary generation.
-- [x] Ollama integration using Llama 3.2 1B.
-- [x] Structured incident report generation.
-- [x] Refactoring the notebook implementation into reusable Python modules.
-- [x] Backend compilation, import verification, model loading, complete backend execution and report generation on Jetson.
+### 1. Video Analysis
 
-### Next Steps
+The Video Analysis tab allows users to:
 
-- [ ] Develop the Streamlit frontend.
-- [ ] Implement video upload and processing through the application interface.
-- [ ] Display processing status and fall detection results.
-- [ ] Display potential and confirmed fall alerts.
-- [ ] Present consolidated evaluation summaries.
-- [ ] Display and download generated incident reports.
-- [ ] Integrate the Streamlit frontend with the modular backend.
-- [ ] Perform complete frontend-backend integration testing on Jetson.
+- Upload video files in MP4, AVI, or MOV format.
+- Preview the uploaded video before analysis.
+- Run the existing YOLO-based pose estimation and fall detection pipeline.
+- View the number of horizontal posture runs.
+- View potential fall and confirmed fall indicators.
+- Review the detailed fall evaluation results.
+- Download evaluation results as a CSV file.
+- View and download generated incident reports as TXT files for confirmed falls.
+
+### 2. Dashboard and Analysis Summary
+
+The Dashboard & Summary tab provides an overview of videos analyzed during the current application session.
+
+It displays:
+
+- Total videos analyzed.
+- Number of videos with confirmed fall detections.
+- Number of videos with potential fall detections that were not confirmed.
+- Number of videos with no potential fall detections.
+- A summary chart and a table of analyzed videos.
+- Expandable historical analysis details, including evaluation results and available incident reports.
+- CSV and TXT download options for historical results and reports.
+
+### 3. Local Analysis Storage
+
+A lightweight SQLite database is used to retain analysis summaries, detailed evaluation results, and generated incident reports while the Streamlit application is running.
+
+The database is stored locally as `fallguard_history.db` in the project root. It does not store the original uploaded video files.
+
+For the current application workflow, previous analysis records are cleared when a new Streamlit application session starts. Analyses remain available while the application is running, including when users switch tabs or download results.
+
+### 4. User Interface
+
+The application uses a two-tab layout:
+
+- **Video Analysis:** video upload, processing, fall detection results, and downloads.
+- **Dashboard & Summary:** session-level analysis summaries, video history, evaluation details, and incident report downloads.
 
 ## Known Limitations
 
@@ -340,7 +358,11 @@ FallGuard/
 │       ├── video_processor.py
 │       └── incident_report.py
 │
-├── frontend/                          # Planned Streamlit application
+├── frontend/
+│   ├── app.py                          # Streamlit application
+│   └── database.py                     # SQLite history functions
+│
+├── fallguard_history.db                # Local runtime database (Git-ignored)
 │
 ├── README.md
 ├── requirements.txt
@@ -442,6 +464,56 @@ src/backend/config.py
 ```
 
 Update the endpoint if the Docker network configuration changes.
+
+## Running the Frontend
+
+The Streamlit frontend runs inside the existing `jetson_fallguard` Docker container and uses the `fallguard_env` Conda environment.
+
+### 1. Start the Docker container
+
+From the Jetson host terminal:
+
+```bash
+docker start jetson_fallguard
+docker exec -it jetson_fallguard bash
+```
+
+### 2. Activate the Conda environment
+
+Inside the Docker container:
+
+```bash
+source /opt/conda/etc/profile.d/conda.sh
+conda activate fallguard_env
+cd /home/jetson_fallguard
+```
+
+### 3. Start the Streamlit application
+
+In the current Jetson environment, use the following command to start Streamlit:
+
+```bash
+PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python python -m streamlit run frontend/app.py --server.address 0.0.0.0 --server.port 8501
+```
+
+The environment variable selects the Python implementation of Protobuf, which works around the Protobuf import issue encountered in this environment.
+
+Open the Streamlit application from a browser using the Jetson host address and port made accessible through the configured network or SSH port forwarding:
+
+```text
+http://<jetson-host-address>:8501
+```
+
+Keep the terminal running while using the application. Stop Streamlit with `Ctrl + C`.
+
+### 4. Application workflow
+
+1. Open the **Video Analysis** tab.
+2. Upload an MP4, AVI, or MOV video.
+3. Select **Analyze Video**.
+4. Review the detection summary and detailed evaluation.
+5. Download the evaluation CSV and, when a confirmed fall is detected, the incident report TXT file.
+6. Open **Dashboard & Summary** to review all videos analyzed during the current application session.
 
 ## Future Development
 

@@ -1,0 +1,4 @@
+video_name,track_id,run_id,horizontal_start_sec,horizontal_end_sec,horizontal_duration_sec,transition_duration_sec,potential_fall,persistence_met,max_rolling_low_movement,low_movement_met,confirmed_fall
+test_video_falling.mp4,1,0,2.6,3.1,0.5333333333333332,0.7000000000000002,True,False,0.0,False,False
+test_video_falling.mp4,1,1,3.6333333333333333,6.3,2.6999999999999997,1.7333333333333334,False,True,0.0,False,False
+test_video_falling.mp4,5,0,3.466666666666667,3.6,0.16666666666666652,,False,False,0.0,False,False

@@ -62,3 +62,15 @@ desktop.ini
 .pytest_cache/
 .coverage
 htmlcov/
+
+# ==========================================
+# FRONTEND AND LOCAL DATABASE
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Streamlit local secrets
+.streamlit/secrets.toml
