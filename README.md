@@ -1,4 +1,4 @@
-# FallGuard – AI-based Elderly Fall Detection and Alert System
+# FallGuard – AI-based Fall Detection Application and Alert System
 
 ## Project Overview
 
@@ -316,6 +316,95 @@ The application uses a two-tab layout:
 - **Video Analysis:** video upload, processing, fall detection results, and downloads.
 - **Dashboard & Summary:** session-level analysis summaries, video history, evaluation details, and incident report downloads.
 
+## Application Demo
+
+Watch the complete demonstration of the AI-Based Fall Detection Application and Alert System:
+
+https://drive.google.com/file/d/1p2dp0u1TKX9QGfYVdUihGuuB40AQMS1H/view?usp=drive_link
+
+## Application Screenshots
+
+### 1. Video Upload and Analysis
+
+<table>
+  <tr>
+    <td width="50%">
+      <img src="App_screenshots/FallGuard_1.png" width="100%">
+      <p align="center">FallGuard Video Analysis</p>
+    </td>
+    <td width="50%">
+      <img src="App_screenshots/Lying_Video Upload.png" width="100%">
+      <p align="center">Video Preview and Model Loading</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%">
+      <img src="App_screenshots/Lying_Video_Analysis.png" width="100%">
+      <p align="center">Video 1 Analysis</p>
+    </td>
+    <td width="33%">
+      <img src="App_screenshots/Falling_Video_1_Analysis.png" width="100%">
+      <p align="center">Video 2 Analysis</p>
+    </td>
+    <td width="34%">
+      <img src="App_screenshots/Falling_Video_2_Analysis.png" width="100%">
+      <p align="center">Video 3 Analysis</p>
+    </td>
+  </tr>
+</table>
+
+### 2. Fall Detection and Evaluation Results
+
+<table>
+  <tr>
+    <td width="33%">
+      <img src="App_screenshots/Lying_Video_Results.png" width="100%">
+      <p align="center">Video 1 Results</p>
+    </td>
+    <td width="33%">
+      <img src="App_screenshots/Falling_Video_1_Results.png" width="100%">
+      <p align="center">Video 2 Results</p>
+    </td>
+    <td width="34%">
+      <img src="App_screenshots/Falling_Video_2_Results.png" width="100%">
+      <p align="center">Video 3 Results</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%">
+      <img src="App_screenshots/Incident_Report_part1.png" width="100%">
+      <p align="center">Incident Report_part1</p>
+    </td>
+    <td width="33%">
+      <img src="App_screenshots/Incident_Report_part2.png" width="100%">
+      <p align="center">Incident Report_part2</p>
+    </td>
+    <td width="34%">
+      <img src="App_screenshots/Incident_Report_part3.png" width="100%">
+      <p align="center">Incident Report_part3</p>
+    </td>
+  </tr>
+</table>
+
+### 3. Dashboard Summary
+
+<table>
+  <tr>
+    <td width="33%">
+      <img src="App_screenshots/Dashboard Summary.png" width="100%">
+      <p align="center">Dashboard Summary</p>
+    </td>
+    <td width="33%">
+      <img src="App_screenshots/Summary_Falling_1.png" width="100%">
+      <p align="center">Individual Video Summary</p>
+    </td>
+    <td width="34%">
+      <img src="App_screenshots/Video_Analysis_History.png" width="100%">
+      <p align="center">Video_Analysis_History</p>
+    </td>
+  </tr>
+</table>
+
 ## Known Limitations
 
 - Detection accuracy depends on the visibility and confidence of the extracted human body keypoints.
@@ -533,3 +622,9 @@ FallGuard is an experimental computer vision-based fall detection prototype. Its
 https://www.pexels.com/search/videos
 
 https://github.com/ekramalam/GMDCSA24-A-Dataset-for-Human-Fall-Detection-in-Videos
+
+
+### Project Presentation
+Here is a link to the project presentation:
+
+https://drive.google.com/file/d/16b0DgiqlIATqC5wSzz-uF3D8AvaU8giq/view?usp=drive_link
