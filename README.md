@@ -1,4 +1,4 @@
-# FallGuard – AI-based Elderly Fall Detection and Alert System
+# FallGuard – AI-based Fall Detection Application and Alert System
 
 ## Project Overview
 
