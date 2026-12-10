@@ -328,11 +328,11 @@ https://drive.google.com/file/d/1p2dp0u1TKX9QGfYVdUihGuuB40AQMS1H/view?usp=drive
 
 <table>
   <tr>
-    <td width="50%">
+    <td width="33%">
       <img src="App_screenshots/FallGuard_1.png" width="100%">
       <p align="center">FallGuard Video Analysis</p>
     </td>
-    <td width="50%">
+    <td width="33%">
       <img src="App_screenshots/Lying_Video Upload.png" width="100%">
       <p align="center">Video Preview and Model Loading</p>
     </td>
